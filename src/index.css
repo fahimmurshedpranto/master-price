@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* .nav_ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #2b2b87;
+}
+
+.nav_li {
+  float: left;
+}
+
+.nav_li_a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+.nav_li_a:hover {
+  background-color: gray;
+}
+
+
+.c_ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+
+}
+
+.c_li {
+  padding: 8px;
+  border-style: solid;
+  border-width: 1px;
+
+}
+
+.c_li:hover {
+  background-color: navy;
+  color: white;
+}
+
+
+.boxes {
+  margin-top: 30px;
+  border-top-style: solid;
+  border-bottom-style: solid;
+  border-width: 1px;
+  border-color: #0078d7;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+}
+.boxes2 {
+  margin-top: 15px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #0078d7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  font-family: Arial, sans-serif;
+}
+
+
+.left-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+
+.center-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.center-group label {
+  font-size: 14px;
+  color: #333;
+}
+
+.right-group {
+  display: flex;
+  align-items: center;
+}
+
+.search-btn {
+  background-color: #2b2b87;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background-color: #1f1f70;
+}
+
+
+.Dtable{
+background-color: rgb(238, 237, 237);
+display: grid;
+grid-template-columns: 1fr 1fr 1fr 1fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 1fr;
+border-bottom: 1px solid #000;
+padding: 5px 0;
+font-weight: bold;
+text-align: left;
+padding: 5px 10px;
+
+} */
