@@ -6,10 +6,12 @@ import { useState } from "react";
 
 function App() {
   const [searchDate, setSearchDate] = useState("");
-  console.log("searchDate", searchDate);
+  const [searchType, setSearchType] = useState("");
+  // console.log("searchDate", searchDate);
 
-  const handleSearch = (date) => {
+  const handleSearch = (date, type) => {
     setSearchDate(date);
+    setSearchType(type);
   };
 
   return (
@@ -17,7 +19,7 @@ function App() {
       <Navbar></Navbar>
 
       <Components onSearch={handleSearch}></Components>
-      <Dtable searchDate={searchDate}></Dtable>
+      <Dtable searchDate={searchDate} searchType={searchType}></Dtable>
     </>
   );
 }

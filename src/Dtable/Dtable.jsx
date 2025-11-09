@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 
-const Dtable = ({ searchDate }) => {
+const Dtable = ({ searchDate, searchType }) => {
   const [flightData, setFlightData] = useState([]);
+  const [originalData, setOriginalData] = useState([]);
+
 
   useEffect(() => {
     fetch("/blogs.json")
@@ -12,29 +14,57 @@ const Dtable = ({ searchDate }) => {
         console.log("Fetched data:", data);
         if (data.flightOffer) {
           setFlightData(data.flightOffer);
-        } else {
+          setOriginalData(data.flightOffer);
+        }
+        else {
           setFlightData([]);
+          setOriginalData([]);
         }
       })
       .catch((error) => {
         console.error("Error fetching data:", error);
         setFlightData([]);
+        setOriginalData([]);
       });
   }, []);
 
-  // Filter flights searchDate changes
+
   useEffect(() => {
-    if (searchDate) { 
-      const filtered = flightData.filter((flight) => {
+    if (!searchDate) {
+
+      setFlightData(originalData);
+      return;
+    }
+
+    let filtered = originalData;
+
+    if (searchType === 'departure') {
+      filtered = originalData.filter((flight) => {
         const firstSegment = flight.itineraries[0].segments[0];
         const flightDate = firstSegment.departure.at.split("T")[0];
         return flightDate === searchDate;
       });
-      setFlightData(filtered);
-    } else {
-      setFlightData(flightData);
     }
-  }, [searchDate, flightData]);
+    else if (searchType === 'arrival') {
+      filtered = originalData.filter((flight) => {
+        const lastSegment = flight.itineraries[0].segments[flight.itineraries[0].segments.length - 1];
+        const flightDate = lastSegment.arrival.at.split("T")[0];
+        return flightDate === searchDate;
+      });
+    }
+    else if (searchType === '') {
+      // Filter by both departure and arrival date
+      filtered = originalData.filter((flight) => {
+        const firstSegment = flight.itineraries[0].segments[0];
+        const lastSegment = flight.itineraries[0].segments[flight.itineraries[0].segments.length - 1];
+        const departureDate = firstSegment.departure.at.split("T")[0];
+        const arrivalDate = lastSegment.arrival.at.split("T")[0];
+        return departureDate === searchDate || arrivalDate === searchDate;
+      });
+    }
+
+    setFlightData(filtered);
+  }, [searchDate, searchType, originalData]);
 
   const getFlightInfo = (flightOffer) => {
     const itinerary = flightOffer.itineraries[0];
@@ -72,8 +102,11 @@ const Dtable = ({ searchDate }) => {
         <div className="bg-blue-50 border-b border-blue-200 px-6 py-3">
           <div className="text-sm text-blue-800">
             Showing {flightData.length} flights for {searchDate}
+            {searchType === 'departure' && ' (Departures)'}
+            {searchType === 'arrival' && ' (Arrivals)'}
+            {searchType === '' && ' (All flights)'}
             {flightData.length === 0 &&
-              " - No flights found for the selected date"}
+              " - No flights found for the selected criteria"}
           </div>
         </div>
       ) : (
@@ -83,7 +116,6 @@ const Dtable = ({ searchDate }) => {
           </div>
         </div>
       )}
-
 
       <div className="bg-gray-50 border-b border-gray-200">
         <div className="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-gray-700 uppercase tracking-wider">
@@ -112,45 +144,30 @@ const Dtable = ({ searchDate }) => {
               >
                 {/* FLIGHT */}
                 <div className="col-span-1 font-medium">
-                  {flightInfo.segments.map((segment, idx) => (
-                    <div key={idx} className="flex items-center text-xs mb-2 gap-2">
-                      <span>{segment.marketingCarrier} </span>
-                      <span>{segment.aircraft}</span>
-                    </div>
-                  ))}
+                  {flightInfo.flight}
                 </div>
-
 
                 {/* AIRCRAFT */}
-                <div className="col-span-1 font-medium">
-                  {flightInfo.segments.map((segment, idx) => (
-                    <div key={idx} className="flex items-center text-xs mb-2">
-                      <span>{segment.flightNumber}</span>
-                    </div>
-                  ))}
-                </div>
-
+                <div className="col-span-1">{flightInfo.aircraft}</div>
 
                 {/* CLASS */}
                 <div className="col-span-1">
                   <div className="flex flex-col gap-1">
                     {flightOffer.class[0].map((cls, idx) => (
-                      <span key={idx} className="inline-flex items-center justify-center w-6 h-6  text-blue-800  text-xs font-medium">
-                        {cls}</span>
+                      <span
+                        key={idx}
+                        className="inline-flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-800 rounded-full text-xs font-medium"
+                      >
+                        {cls}
+                      </span>
                     ))}
                   </div>
                 </div>
 
                 {/* FARE */}
-                <div className="col-span-1">
-                  <div className="flex flex-col gap-1">
-                    {flightOffer.fareBasis[0].map((fare, idx) => (
-                      <span key={idx} className="inline-flex items-center justify-center w-6 h-6 fareBasis text-blue-800  text-xs font-medium">
-                        {fare}</span>
-                    ))}
-                  </div>
+                <div className="col-span-1 font-mono text-xs">
+                  {flightInfo.fare}
                 </div>
-
 
                 {/* ROUTE */}
                 <div className="col-span-1 font-medium">
